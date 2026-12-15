@@ -1,0 +1,12 @@
+# Archivos sensibles y privados (NUNCA subir a GitHub)
+*.ovpn
+*.pem
+*.key
+ssh_config
+
+# Scripts auxiliares locales y HTML intermedio
+take_captures.py
+polish_captures.py
+build_pdf.py
+*.html
+__pycache__/

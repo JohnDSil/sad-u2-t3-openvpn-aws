@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="tunnelGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="430" rx="14" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="490" y="34" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700">Arquitectura OpenVPN en AWS EC2 (Debian 13 Trixie) — U2-T3 SAD</text>
+  <text x="490" y="54" text-anchor="middle" fill="#94a3b8" font-size="12">Túnel TLSv1.3 + tls-crypt + AES-256-GCM sobre TCP/443 con NAT MASQUERADE en ens5</text>
+
+  <!-- Client Box -->
+  <rect x="26" y="85" width="235" height="255" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="26" y="85" width="235" height="36" rx="12" fill="#0284c7"/>
+  <text x="143" y="108" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Cliente Local (VirtualBox)</text>
+  <text x="143" y="142" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">2asird@PC213</text>
+  <text x="143" y="160" text-anchor="middle" fill="#94a3b8" font-size="11">Debian 12 · OpenVPN 2.6</text>
+
+  <rect x="42" y="175" width="203" height="50" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="54" y="195" fill="#38bdf8" font-size="11" font-weight="700">Interfaz Física (eth0)</text>
+  <text x="54" y="213" fill="#cbd5e1" font-size="11">IP LAN: 10.0.2.15 (NAT ISP)</text>
+
+  <rect x="42" y="235" width="203" height="52" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+  <text x="54" y="255" fill="#10b981" font-size="11" font-weight="700">Interfaz Túnel (tun0 · Capa 3)</text>
+  <text x="54" y="273" fill="#e2e8f0" font-size="11">IP VPN: 10.8.0.2/24</text>
+
+  <text x="143" y="308" text-anchor="middle" fill="#94a3b8" font-size="10.5">Rutas: 0.0.0.0/1 &amp; 128.0.0.0/1 → tun0</text>
+  <text x="143" y="325" text-anchor="middle" fill="#64748b" font-size="10">Perfil: cliente_pc213.ovpn</text>
+
+  <!-- Encrypted Tunnel Pipe -->
+  <rect x="275" y="182" width="165" height="62" rx="10" fill="#064e3b" stroke="url(#tunnelGrad)" stroke-width="2.5"/>
+  <text x="357" y="204" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">TÚNEL CIFRADO</text>
+  <text x="357" y="220" text-anchor="middle" fill="#e2e8f0" font-size="10.5">TCP/443 · AES-256-GCM</text>
+  <text x="357" y="235" text-anchor="middle" fill="#a7f3d0" font-size="10">TLSv1.3 + tls-crypt (ta.key)</text>
+
+  <line x1="261" y1="213" x2="274" y2="213" stroke="#10b981" stroke-width="3"/>
+  <line x1="440" y1="213" x2="462" y2="213" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)"/>
+
+  <!-- AWS Cloud Container -->
+  <rect x="466" y="75" width="318" height="275" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="466" y="75" width="318" height="36" rx="14" fill="#d97706"/>
+  <text x="625" y="98" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">AWS EC2 · us-east-1 (Ashburn, US)</text>
+
+  <text x="625" y="130" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="700">Debian 13 (Trixie) · 13.220.82.34</text>
+  <text x="625" y="146" text-anchor="middle" fill="#94a3b8" font-size="10.5">OpenVPN 2.6.14 · PKI Easy-RSA 3.2.2</text>
+
+  <!-- tun0 on AWS -->
+  <rect x="482" y="160" width="136" height="66" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+  <text x="550" y="180" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">tun0 (Gateway)</text>
+  <text x="550" y="197" text-anchor="middle" fill="#e2e8f0" font-size="11">10.8.0.1/24</text>
+  <text x="550" y="214" text-anchor="middle" fill="#94a3b8" font-size="9.5">Red VPN 10.8.0.0/24</text>
+
+  <!-- ens5 on AWS -->
+  <rect x="632" y="160" width="136" height="66" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="700" y="180" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">ens5 (VPC)</text>
+  <text x="700" y="197" text-anchor="middle" fill="#e2e8f0" font-size="11">172.31.31.205/20</text>
+  <text x="700" y="214" text-anchor="middle" fill="#94a3b8" font-size="9.5">EIP: 13.220.82.34</text>
+
+  <!-- Kernel forwarding + NAT box -->
+  <rect x="482" y="240" width="286" height="96" rx="8" fill="#0f172a" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="625" y="259" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="700">Kernel Linux · Enrutamiento y Firewall</text>
+  <text x="494" y="278" fill="#cbd5e1" font-size="10.5">• net.ipv4.ip_forward = 1 (sysctl)</text>
+  <text x="494" y="295" fill="#cbd5e1" font-size="10.5">• iptables NAT: MASQUERADE 10.8.0.0/24 → ens5</text>
+  <text x="494" y="312" fill="#cbd5e1" font-size="10.5">• nftables (inet filter): accept iifname "tun0"</text>
+  <text x="494" y="328" fill="#94a3b8" font-size="10">• Logs: /var/log/openvpn/openvpn-status.log</text>
+
+  <!-- Arrow AWS -> Internet -->
+  <line x1="784" y1="213" x2="822" y2="213" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowAmber)"/>
+
+  <!-- Internet Box -->
+  <rect x="828" y="135" width="128" height="156" rx="12" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+  <rect x="828" y="135" width="128" height="34" rx="12" fill="#7c3aed"/>
+  <text x="892" y="157" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Internet</text>
+  <text x="892" y="192" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">IP Visible:</text>
+  <text x="892" y="211" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">13.220.82.34</text>
+  <text x="892" y="232" text-anchor="middle" fill="#cbd5e1" font-size="10">Ashburn, Virginia</text>
+  <text x="892" y="247" text-anchor="middle" fill="#cbd5e1" font-size="10">AS14618 Amazon</text>
+  <text x="892" y="272" text-anchor="middle" fill="#94a3b8" font-size="9.5">DNS: 8.8.8.8 / 1.1.1.1</text>
+
+  <!-- Footer bar -->
+  <rect x="26" y="368" width="930" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="490" y="387" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600">Flujo de paquete: PC213 (10.8.0.2) ➔ Cifrado AES-256-GCM ➔ AWS EC2:443 ➔ Descifrado tun0 (10.8.0.1) ➔ NAT ens5 ➔ Internet (13.220.82.34)</text>
+  <text x="490" y="403" text-anchor="middle" fill="#64748b" font-size="10">Seguridad y Alta Disponibilidad (2.º ASIR) · Práctica U2-T3 · Verificado en vivo con curl y Mozilla Firefox ESR</text>
+</svg>
