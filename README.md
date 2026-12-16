@@ -203,3 +203,15 @@ ip route show
 - **Adaptación móvil (Android / iOS — OpenVPN Connect):** el perfil unificado `.ovpn` con bloques `<ca>`, `<cert>`, `<key>` y `<tls-crypt>` se importa directamente sin archivos externos; basta con omitir `user nobody` / `group nogroup` y mantener `persist-key`, `persist-tun` y `resolv-retry infinite`.
 - **`dev tun` vs `dev tap`:** `tun` opera en Capa 3 (IP, mínimo overhead, compatible con Android/iOS, recomendado en el 95% de casos); `tap` opera en Capa 2 (Ethernet, propaga broadcast/ARP, solo necesario para protocolos no-IP).
 - **Nota de seguridad:** Por higiene criptográfica, los archivos `cliente_pc213.ovpn`, `laclave.pem` y las claves privadas están excluidos de este repositorio mediante `.gitignore`.
+
+
+---
+
+## Archivos de configuración reproducibles (`configs/`)
+
+Las plantillas de configuración y scripts del despliegue (con IPs y claves anonimizadas) están disponibles en [`configs/`](configs/):
+
+- [`configs/server.conf`](configs/server.conf) — Configuración endurecida del servidor OpenVPN (`TCP/443`, `tls-crypt`, `AES-256-GCM`, `SHA256`).
+- [`configs/client.ovpn.example`](configs/client.ovpn.example) — Perfil unificado de cliente con bloques PEM inline.
+- [`configs/99-openvpn.conf`](configs/99-openvpn.conf) — Parámetro `sysctl` para persistir `net.ipv4.ip_forward = 1`.
+- [`configs/setup-nat-nftables.sh`](configs/setup-nat-nftables.sh) — Script idempotente para configurar NAT `MASQUERADE` y la excepción `tun0` en `nftables` sobre Debian 13.

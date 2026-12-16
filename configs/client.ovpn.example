@@ -1,0 +1,29 @@
+# Plantilla de cliente OpenVPN (sustituir <AWS_EIP_OR_DOMAIN> y bloques PEM)
+client
+dev tun
+proto tcp
+remote <AWS_EIP_OR_DOMAIN> 443
+resolv-retry infinite
+nobind
+persist-key
+persist-tun
+remote-cert-tls server
+data-ciphers AES-256-GCM:AES-128-GCM
+auth SHA256
+verb 3
+
+<ca>
+# Pegar contenido de ca.crt
+</ca>
+
+<cert>
+# Pegar contenido de cliente.crt
+</cert>
+
+<key>
+# Pegar contenido de cliente.key
+</key>
+
+<tls-crypt>
+# Pegar contenido de ta.key
+</tls-crypt>
